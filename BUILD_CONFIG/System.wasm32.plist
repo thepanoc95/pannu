@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-
+<dict>
+	<key>Legacy</key>
+	<true/>
+	<key>CanonicalConfig</key>
+	<string>System.wasm32.plist.json</string>
+	<key>Note</key>
+	<string>PANU build recipes are plist-json. This XML plist is kept so XNU-style tooling that expects a plist still resolves to the canonical recipe.</string>
+</dict>
 </plist>

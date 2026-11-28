@@ -3,10 +3,18 @@ import "runtime"
 
 global Arch: string = "Wasm32"
 
+// Wa-side boot trampoline.
+//
+// The kernel image exports pan_kernel_main (C ABI) and pan_wasm32_enter. This
+// module is the thin boot shim used when PANU is embedded in a Wa program:
+// it brings up the Wa runtime, then hands control to the kernel.
 func Machine::Wasm::OSBoot() {
-    println("DriverKit: OSBOOT is now starting on arch ", Arch);
+    println("PANU: Wa trampoline entering kernel on arch ", Arch);
+    DriverKit::MachineImplementation();
 }
 
 func DriverKit::MachineImplementation() {
-    // TODO
+    // pan_wasm32_enter() -> pan_kernel_main() lives in arch/wasm32/arch.c and
+    // Global/OSKern.cpp. Wire it as an import once the Wa kernel-import
+    // surface is defined; until then this is the boot ordering description.
 }

@@ -1,0 +1,13 @@
+[package]
+name = "panservice"
+version = "0.1.0"
+edition = "2021"
+description = "PANU side module: Rust service component"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+panic = "abort"
+opt-level = "z"
+lto = true

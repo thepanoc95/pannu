@@ -1,0 +1,149 @@
+{
+  "Schema": 1,
+  "Name": "PANU",
+  "Version": "0.1.0",
+  "Target": "wasm32",
+  "Arch": "wasm32",
+  "Toolchain": {
+    "CC": "clang",
+    "CXX": "clang++",
+    "LD": "wasm-ld",
+    "RUSTC": "rustc",
+    "WA": "wa",
+    "SWIFTC": "swiftc"
+  },
+  "Flags": {
+    "CFlags": [
+      "-target", "wasm32-unknown-unknown",
+      "-std=c11",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-Wall",
+      "-Wextra",
+      "-O2"
+    ],
+    "CxxFlags": [
+      "-target", "wasm32-unknown-unknown",
+      "-std=c++17",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-fno-stack-protector",
+      "-Wall",
+      "-Wextra",
+      "-O2"
+    ],
+    "LdFlags": [
+      "--no-entry",
+      "--export=pan_kernel_main",
+      "--export=pan_wasm32_enter",
+      "--export-memory",
+      "--allow-undefined",
+      "--initial-memory=16777216",
+      "--max-memory=268435456"
+    ]
+  },
+  "Includes": [
+    "GlobalInclude",
+    "mach_compat",
+    "arch/wasm32"
+  ],
+  "Output": "build/PANU.wasm",
+  "BundleOutput": "build/bundles",
+  "Components": [
+    {
+      "Name": "libkern.bootstrap",
+      "Language": "C",
+      "Sources": ["Global/libkern/pan_support.c"],
+      "Depends": []
+    },
+    {
+      "Name": "pankernel.plistjson",
+      "Language": "C",
+      "Sources": ["Global/pankernel/plistjson.c"],
+      "Depends": ["libkern.bootstrap"]
+    },
+    {
+      "Name": "pankernel.bundle",
+      "Language": "C++",
+      "Sources": ["Global/pankernel/bundle.cpp"],
+      "Depends": ["pankernel.plistjson"]
+    },
+    {
+      "Name": "pankernel.boot",
+      "Language": "C++",
+      "Sources": ["Global/pankernel/boot.cpp"],
+      "Depends": ["pankernel.bundle", "arch.wasm32.arch"]
+    },
+    {
+      "Name": "arch.wasm32.machine.defs",
+      "Language": "C++",
+      "Sources": ["arch/wasm32/machine.defs.cpp"],
+      "Depends": []
+    },
+    {
+      "Name": "arch.wasm32.machine.interrupts",
+      "Language": "C++",
+      "Sources": ["arch/wasm32/machine.interrupts.cpp"],
+      "Depends": ["libkern.bootstrap"]
+    },
+    {
+      "Name": "arch.wasm32.arch",
+      "Language": "C",
+      "Sources": ["arch/wasm32/arch.c"],
+      "Depends": ["arch.wasm32.machine.defs", "arch.wasm32.machine.interrupts"]
+    },
+    {
+      "Name": "kernel.entry",
+      "Language": "C++",
+      "Sources": ["Global/OSKern.cpp"],
+      "Depends": ["pankernel.boot", "arch.wasm32.arch"]
+    },
+    {
+      "Name": "arch.wasm32.trampoline",
+      "Language": "Wa",
+      "Optional": true,
+      "Sources": ["arch/wasm32/machine.wasm.wa"],
+      "Depends": []
+    },
+    {
+      "Name": "panservice.rust",
+      "Language": "Rust",
+      "Optional": true,
+      "Sources": ["components/panservice/src/lib.rs"],
+      "Depends": []
+    },
+    {
+      "Name": "pand.swift",
+      "Language": "Swift",
+      "Optional": true,
+      "Sources": ["components/pand.swift"],
+      "Depends": []
+    }
+  ],
+  "Bundles": [
+    "bundles/log.bundle",
+    "bundles/console.bundle"
+  ],
+  "Tests": {
+    "Host": {
+      "CC": "gcc",
+      "CXX": "g++",
+      "Flags": ["-std=c++17", "-Wall", "-Wextra", "-O1", "-g"],
+      "Sources": [
+        "tests/host/test_core.cpp",
+        "Global/libkern/pan_support.c",
+        "Global/pankernel/plistjson.c",
+        "Global/pankernel/bundle.cpp",
+        "Global/pankernel/boot.cpp",
+        "Global/OSKern.cpp",
+        "arch/wasm32/arch.c",
+        "arch/wasm32/machine.defs.cpp",
+        "arch/wasm32/machine.interrupts.cpp"
+      ],
+      "Output": "build/tests/pan_core_test"
+    }
+  }
+}

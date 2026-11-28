@@ -1,0 +1,10 @@
+{
+  "PANU": {
+    "Schema": 1,
+    "Identifier": "org.panu.service.log",
+    "Version": "0.1.0",
+    "BundleKind": "service",
+    "ABI": 1,
+    "Entry": "pan_log_service_start"
+  }
+}

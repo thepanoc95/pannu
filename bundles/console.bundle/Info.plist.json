@@ -1,0 +1,14 @@
+{
+  "PANU": {
+    "Schema": 1,
+    "Identifier": "org.panu.driver.console",
+    "Version": "0.1.0",
+    "BundleKind": "driver",
+    "ABI": 1,
+    "Entry": "pan_console_driver_start",
+    "ProviderClass": "PANConsoleDevice",
+    "DependsOn": [
+      "org.panu.service.log"
+    ]
+  }
+}
