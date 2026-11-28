@@ -1,0 +1,12 @@
+import "fmt"
+import "runtime"
+
+global Arch: string = "Wasm32"
+
+func Machine::Wasm::OSBoot() {
+    println("DriverKit: OSBOOT is now starting on arch ", Arch);
+}
+
+func DriverKit::MachineImplementation() {
+    // TODO
+}
